@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <h2 class="logo">NovaX</h2>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Build Your Future 🚀</h1>
+  <p>Premium landing page for startups & businesses</p>
+  <a href="#" class="btn">Get Started</a>
+</header>
+
+<section id="features" class="features">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ Fast Performance</h3>
+      <p>Optimized for speed</p>
+    </div>
+    <div class="card">
+      <h3>🎨 Modern Design</h3>
+      <p>Clean interface</p>
+    </div>
+    <div class="card">
+      <h3>📱 Responsive</h3>
+      <p>All devices supported</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <h2>Pricing</h2>
+  <div class="grid">
+    <div class="price-card">
+      <h3>Basic</h3>
+      <p>$19</p>
+      <a href="#" class="btn">Choose</a>
+    </div>
+    <div class="price-card">
+      <h3>Pro</h3>
+      <p>$29</p>
+      <a href="#" class="btn">Choose</a>
+    </div>
+    <div class="price-card">
+      <h3>Premium</h3>
+      <p>$49</p>
+      <a href="#" class="btn">Choose</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <form>
+    <input type="text" placeholder="Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 NovaX</p>
+</footer>
+
+<script src="script.js">
+    const elements = document.querySelectorAll(".card, .price-card");
+
+function reveal() {
+  elements.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    const screen = window.innerHeight;
+
+    if (top < screen - 80) {
+      el.style.opacity = 1;
+      el.style.transform = "translateY(0)";
+    }
+  });
+}
+
+window.addEventListener("scroll", reveal);
+
+/* initial state */
+elements.forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = "translateY(80px)";
+  el.style.transition = "0.7s ease";
+});
+
+/* smooth scroll navbar */
+document.querySelectorAll("a[href^='#']").forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+})
+
+</script>
+
+</body>
+</html>
